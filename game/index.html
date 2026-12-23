@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BotArena — replayable duel arena for autonomous bots</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"><span></span><span></span></div>
+    <div>
+      <h1>BotArena</h1>
+      <p>Sealed-bid delivery duels for autonomous bots — deterministic, replayable, comparable.</p>
+    </div>
+  </div>
+  <div class="rules-strip" title="The duel rules, exactly as the engine plays them">
+    <strong>30 orders</strong> · size 1–5 · ceiling 8–28 · cost 3/unit · valid bid &gt; cost, ≤ ceiling ·
+    lowest valid bid wins · <strong>seat 1 wins ties</strong> · same orders again with seats swapped, capacity reset to 24
+  </div>
+</header>
+
+<nav class="tabs" aria-label="BotArena screens">
+  <button data-screen="arena" class="tab is-active">⚔ Arena · live duel</button>
+  <button data-screen="replay" class="tab">↺ Replay</button>
+  <button data-screen="leaderboard" class="tab">🏆 Leaderboard</button>
+  <button data-screen="versions" class="tab">⇄ Version comparison</button>
+  <button data-screen="developer" class="tab">{ } Developer</button>
+</nav>
+
+<main id="screen" aria-live="polite"></main>
+
+<footer class="foot">
+  Every screen is driven by the same duel engine (<code>engine.js</code>). Same seed + same two bots = same duel log, every time.
+  No network, no accounts, no real money — points only.
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
